@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Ultimate Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FullCalendar -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧠 AI Ultimate Study Planner</h1>
+
+    <button onclick="toggleMode()">🌙 Toggle Mode</button>
+
+    <div class="card">
+        <label>Exam Date:</label>
+        <input type="date" id="examDate">
+
+        <input type="text" id="subjectName" placeholder="Subject Name">
+        <select id="difficulty">
+            <option value="1">Easy</option>
+            <option value="2">Medium</option>
+            <option value="3">Hard</option>
+        </select>
+
+        <button onclick="addSubject()">Add Subject</button>
+        <button onclick="generatePlan()">Generate Plan</button>
+        <button onclick="downloadPDF()">Download PDF</button>
+
+        <ul id="subjectList"></ul>
+    </div>
+
+    <div class="card">
+        <h3>📅 Countdown</h3>
+        <div id="countdown"></div>
+    </div>
+
+    <div class="card">
+        <h3>📅 Calendar Planner</h3>
+        <div id="calendar"></div>
+    </div>
+
+    <div class="card">
+        <h3>📊 Weekly Progress</h3>
+        <canvas id="progressChart"></canvas>
+        <button onclick="markComplete()">Mark Today Complete</button>
+        <p id="streakDisplay"></p>
+    </div>
+
+    <div class="card">
+        <h3>🧠 AI Motivation</h3>
+        <p id="quote"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
